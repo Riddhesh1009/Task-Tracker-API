@@ -1,9 +1,23 @@
 # Collaborative Task Management API
 
+![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
+![Express.js](https://img.shields.io/badge/Express.js-000000?style=for-the-badge&logo=express&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-316192?style=for-the-badge&logo=postgresql&logoColor=white)
+![Sequelize](https://img.shields.io/badge/Sequelize-52B0E7?style=for-the-badge&logo=sequelize&logoColor=white)
+![JWT](https://img.shields.io/badge/JWT-000000?style=for-the-badge&logo=JSON%20web%20tokens&logoColor=white)
+
 A robust, enterprise-grade backend RESTful API built with Node.js, Express, and PostgreSQL (via Sequelize ORM). This system acts as the backbone for a collaborative project workspace, allowing users to register accounts, spin up operational teams, isolate project tasks, assign work, and discuss progression through internal comments and attachments.
 
-## 🚀 Features & Implemented User Stories
+---
 
+## 📋 Table of Contents
+- [Features](#-features--implemented-user-stories)
+- [Tech Stack](#️-tech-stack--dependencies)
+- [Getting Started](#-getting-started)
+- [Project Architecture](#-project-architecture)
+- [API Documentation](#-api-route-documentation)
+
+## 🚀 Features & Implemented User Stories
 - **Secure Authentication & Management:** User registration, secure password hashing (`bcryptjs`), persistent JWT session token allocation, and personal profile modification endpoints.
 - **Relational Data Mapping:** Rigorous data integrity using PostgreSQL Foreign Key associations linking Users, Teams, Tasks, Comments, and Attachments.
 - **Dynamic Queries:** Robust task search engine featuring case-insensitive pattern matching (`iLike`), status-based filtration parameters, and structured timestamp/due-date sorting.
@@ -19,6 +33,45 @@ A robust, enterprise-grade backend RESTful API built with Node.js, Express, and 
 - **Database Architecture:** PostgreSQL
 - **Object-Relational Mapping (ORM):** Sequelize (utilizing `pg` and `pg-hstore`)
 - **Cryptography & Security:** JSON Web Tokens (JWT), BcryptJS
+
+---
+
+## 🏁 Getting Started
+
+### Prerequisites
+- **Node.js** (v18 or higher)
+- **PostgreSQL** instance running locally or in the cloud.
+
+### Installation
+
+1. **Clone the repository:**
+   ```bash
+   git clone <your-repo-url>
+   cd task-master
+   ```
+
+2. **Install dependencies:**
+   ```bash
+   npm install
+   ```
+
+3. **Environment Setup:**
+   Create a `.env` file in the root directory and copy the contents from `.env.example`.
+   ```bash
+   cp .env.example .env
+   ```
+
+| Variable | Description | Default |
+| :--- | :--- | :--- |
+| `PORT` | Port for the server to run on | `5001` |
+| `DB_NAME` | Name of the PostgreSQL database | `task_tracker_db` |
+| `JWT_SECRET` | Secret key for signing JWT tokens | `your_secret` |
+
+4. **Run the application:**
+   ```bash
+   # Development mode with nodemon
+   npm run dev
+   ```
 
 ---
 
